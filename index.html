@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Counting Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-card">
+            <div class="header">
+                <h1 class="title">Card Counter</h1>
+                <div class="score-box">
+                    <span class="score-label">Score</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+            </div>
+
+            <!-- Difficulty Selection Screen -->
+            <div class="difficulty-screen" id="difficultyScreen">
+                <p class="difficulty-title">Select Difficulty</p>
+                <div class="difficulty-buttons">
+                    <button class="btn btn-difficulty btn-easy" onclick="selectDifficulty('easy')">
+                        Easy
+                        <span class="difficulty-desc">3-8 cards<br>Normal speed</span>
+                    </button>
+                    <button class="btn btn-difficulty btn-medium" onclick="selectDifficulty('medium')">
+                        Medium
+                        <span class="difficulty-desc">6-12 cards<br>Faster speed</span>
+                    </button>
+                    <button class="btn btn-difficulty btn-hard" onclick="selectDifficulty('hard')">
+                        Hard
+                        <span class="difficulty-desc">9-15 cards<br>Very fast</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div class="game-screen" id="gameScreen" style="display: none;">
+                <div class="difficulty-badge" id="difficultyBadge"></div>
+
+                <div class="game-area" id="gameArea">
+                    <!-- Cards will fall here -->
+                </div>
+
+                <div class="question-section">
+                    <p class="question-text" id="question">How many cards did you count?</p>
+                    
+                    <div class="options" id="options">
+                        <!-- 4 options will be generated here -->
+                    </div>
+                </div>
+
+                <div class="message" id="message"></div>
+
+                <button class="btn btn-primary" id="startBtn">Start Round</button>
+                <button class="btn btn-secondary" id="resetBtn" style="display: none;">Reset Score</button>
+                <button class="btn btn-back" id="backBtn">Change Difficulty</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
